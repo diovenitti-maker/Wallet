@@ -2,6 +2,12 @@
   command = "npm run build"
   publish = "dist"
 
+[build.environment]
+  # La apiKey di Firebase NON è un segreto (è pensata per stare nel codice pubblico
+  # del sito — la vera protezione sta nelle regole di Firestore, non qui).
+  # Questo dice a Netlify di non bloccare la build per questo falso positivo.
+  SECRETS_SCAN_OMIT_VALUES = "AIzaSyDYbuKywAIpmCGAHIqBjPUm2324ghJ41Bc"
+
 [[redirects]]
   from = "/*"
   to = "/index.html"
