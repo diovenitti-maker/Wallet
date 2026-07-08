@@ -74,6 +74,7 @@ body {
 .sidebar-total .label { font-size: 10.5px; color: var(--dim); font-family: 'IBM Plex Mono', monospace; text-transform: uppercase; letter-spacing: .07em; margin-bottom: 4px; }
 .sidebar-total .amount { font-family: 'Fraunces', serif; font-size: 20px; font-weight: 600; color: var(--cream); }
 .save-indicator { font-size: 11px; color: var(--dim); margin-top: 8px; display: flex; align-items: center; }
+.logout-btn { width: 100%; margin-top: 10px; font-size: 11.5px; padding: 7px 10px; }
 .save-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); display: inline-block; margin-right: 5px; }
 .save-dot.dirty { background: var(--gold); animation: pulse 1s infinite; }
 @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
