@@ -5,7 +5,7 @@ import React, { useState } from 'react';
 // guarda il codice sorgente pubblicato. Impedisce l'accesso casuale a chi trova
 // l'URL, ma non è una vera sicurezza — i dati restano leggibili da chi conosce
 // la struttura del database Firestore (le cui regole sono aperte, come da vostra prassi).
-const APP_PASSWORD = 'Frascati2026';
+const APP_PASSWORD = 'IlaDam5';
 const STORAGE_FLAG = 'dossier_famiglia_unlocked';
 
 export default function PasswordGate({ children }) {
