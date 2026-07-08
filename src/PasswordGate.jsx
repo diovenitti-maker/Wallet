@@ -5,11 +5,13 @@ import React, { useState } from 'react';
 // guarda il codice sorgente pubblicato. Impedisce l'accesso casuale a chi trova
 // l'URL, ma non è una vera sicurezza — i dati restano leggibili da chi conosce
 // la struttura del database Firestore (le cui regole sono aperte, come da vostra prassi).
-const APP_PASSWORD = 'IlaDam5';
+const APP_PASSWORD = 'Frascati2026';
 const STORAGE_FLAG = 'dossier_famiglia_unlocked';
 
 export default function PasswordGate({ children }) {
-  const [unlocked, setUnlocked] = useState(() => localStorage.getItem(STORAGE_FLAG) === 'yes');
+  // sessionStorage invece di localStorage: la password viene richiesta di nuovo
+  // ogni volta che si chiude il browser (dura solo per la sessione/scheda corrente).
+  const [unlocked, setUnlocked] = useState(() => sessionStorage.getItem(STORAGE_FLAG) === 'yes');
   const [value, setValue] = useState('');
   const [error, setError] = useState(false);
 
@@ -18,7 +20,7 @@ export default function PasswordGate({ children }) {
   function tryUnlock(e) {
     e.preventDefault();
     if (value === APP_PASSWORD) {
-      localStorage.setItem(STORAGE_FLAG, 'yes');
+      sessionStorage.setItem(STORAGE_FLAG, 'yes');
       setUnlocked(true);
     } else {
       setError(true);
@@ -28,11 +30,30 @@ export default function PasswordGate({ children }) {
 
   return (
     <div className="gate-screen">
-      <form className="gate-box" onSubmit={tryUnlock}>
+      <form className="gate-box" onSubmit={tryUnlock} autoComplete="on" name="login" action="#" method="post">
         <div className="gate-title">Dossier Famiglia</div>
         <div className="gate-sub">Accesso privato</div>
+        {/* Campo "username" nascosto in modo accessibile (non display:none, che Safari
+            a volte ignora nel riconoscimento del form) + autoComplete corretti: sono gli
+            attributi che il Portachiavi iCloud (e i password manager in generale) usano
+            per riconoscere un form di login, offrirsi di salvarlo e poi compilarlo da solo
+            la volta successiva. */}
+        <input
+          type="text"
+          id="username"
+          name="username"
+          autoComplete="username"
+          defaultValue="famiglia"
+          readOnly
+          tabIndex={-1}
+          aria-hidden="true"
+          style={{ position:'absolute', width:1, height:1, padding:0, margin:-1, overflow:'hidden', clip:'rect(0,0,0,0)', whiteSpace:'nowrap', border:0 }}
+        />
         <input
           type="password"
+          id="password"
+          name="password"
+          autoComplete="current-password"
           autoFocus
           placeholder="Password"
           value={value}
