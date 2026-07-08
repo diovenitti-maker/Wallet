@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import PasswordGate from './PasswordGate.jsx';
+import PasswordGate, { logout } from './PasswordGate.jsx';
 import { loadState as loadFromFirestore, saveState as saveToFirestore } from './firebase.js';
 import { makeDefaultState } from './defaultState.js';
 import { fmtE, fmtE2, calcNetWorth, calcRiepilogoIlaria, calcForfettario } from './calc.js';
@@ -137,6 +137,7 @@ function Shell() {
             {saveStatus==='saved' && <><span className="save-dot"></span>Salvato su Firebase</>}
             {saveStatus==='error' && <><span className="save-dot" style={{background:'var(--red)'}}></span>Errore di salvataggio</>}
           </div>
+          <button className="btn btn-ghost logout-btn" onClick={logout}>🔒 Esci</button>
         </div>
       </nav>
 
