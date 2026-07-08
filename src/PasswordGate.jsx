@@ -6,7 +6,12 @@ import React, { useState } from 'react';
 // l'URL, ma non è una vera sicurezza — i dati restano leggibili da chi conosce
 // la struttura del database Firestore (le cui regole sono aperte, come da vostra prassi).
 const APP_PASSWORD = 'IlaDam5';
-const STORAGE_FLAG = 'dossier_famiglia_unlocked';
+export const STORAGE_FLAG = 'dossier_famiglia_unlocked';
+
+export function logout() {
+  sessionStorage.removeItem(STORAGE_FLAG);
+  window.location.reload();
+}
 
 export default function PasswordGate({ children }) {
   // sessionStorage invece di localStorage: la password viene richiesta di nuovo
